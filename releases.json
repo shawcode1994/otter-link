@@ -1,13 +1,18 @@
 {
-  "version": "2.0.6",
+  "version": "2.0.7",
   "repo": "shawcode1994/otter-link",
   "releasesPage": "https://github.com/shawcode1994/otter-link/releases",
   "downloads": {
-    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.6/OtterLink-macos-arm64.dmg",
-    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.6/OtterLink-macos-arm64.zip",
-    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.6/OtterLink-android-arm64.apk"
+    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.7/OtterLink-macos-arm64.dmg",
+    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.7/OtterLink-macos-arm64.zip",
+    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.7/OtterLink-android-arm64.apk"
   },
   "changelog": [
+    {
+      "version": "2.0.7",
+      "date": "2026-12-05",
+      "zh": "修复内核缓存覆盖选中节点导致流量走错节点；修复端口临时顺延与连点重连造成的断连；开启 TUN 自动关闭系统代理；TUN 下自定义代理域名不再触发 Fake-IP 报错；安装包经 Apple 公证。"
+    },
     {
       "version": "2.0.6",
       "date": "2026-12-05",
