@@ -1,11 +1,11 @@
 {
   "version": "2.0.6",
-  "repo": "ShaoAsher/otter-link",
-  "releasesPage": "https://github.com/ShaoAsher/otter-link/releases",
+  "repo": "shawcode1994/otter-link",
+  "releasesPage": "https://github.com/shawcode1994/otter-link/releases",
   "downloads": {
-    "macos": "https://github.com/ShaoAsher/otter-link/releases/download/v2.0.6/OtterLink-macos-arm64.dmg",
-    "macos_zip": "https://github.com/ShaoAsher/otter-link/releases/download/v2.0.6/OtterLink-macos-arm64.zip",
-    "android": "https://github.com/ShaoAsher/otter-link/releases/download/v2.0.6/OtterLink-android-arm64.apk"
+    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.6/OtterLink-macos-arm64.dmg",
+    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.6/OtterLink-macos-arm64.zip",
+    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.6/OtterLink-android-arm64.apk"
   },
   "changelog": [
     {
