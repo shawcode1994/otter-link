@@ -1,13 +1,18 @@
 {
-  "version": "2.0.7",
+  "version": "2.0.8",
   "repo": "shawcode1994/otter-link",
   "releasesPage": "https://github.com/shawcode1994/otter-link/releases",
   "downloads": {
-    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.7/OtterLink-macos-arm64.dmg",
-    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.7/OtterLink-macos-arm64.zip",
-    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.7/OtterLink-android-arm64.apk"
+    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.8/OtterLink-macos-arm64.dmg",
+    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.8/OtterLink-macos-arm64.zip",
+    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.8/OtterLink-android-arm64.apk"
   },
   "changelog": [
+    {
+      "version": "2.0.8",
+      "date": "2026-12-13",
+      "zh": "同步水獭家族 v2 统一素材目录与独立 otter-kit 2.0.0，升级国旗与公共厂商图标拉取链路，macOS 安装包经 Apple 公证。"
+    },
     {
       "version": "2.0.7",
       "date": "2026-12-05",
