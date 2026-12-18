@@ -1,13 +1,18 @@
 {
-  "version": "2.1.1",
+  "version": "2.1.2",
   "repo": "shawcode1994/otter-link",
   "releasesPage": "https://github.com/shawcode1994/otter-link/releases",
   "downloads": {
-    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.1/OtterLink-macos-arm64.dmg",
-    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.1/OtterLink-macos-arm64.zip",
-    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.1/OtterLink-android-arm64.apk"
+    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.2/OtterLink-macos-arm64.dmg",
+    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.2/OtterLink-macos-arm64.zip",
+    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.2/OtterLink-android-arm64.apk"
   },
   "changelog": [
+    {
+      "version": "2.1.2",
+      "date": "2026-12-19",
+      "zh": "核心稳定性、协议解析与 AI 引擎全面加固：热切节点立即断开旧长连接并校验生效，每次会话生成随机 Bearer 密钥保护本地控制接口；重连强制同步目标节点消除 cache.db 残留覆盖；端口占用仅临时回退并提示，不再改写已保存端口；系统代理与 TUN DNS 快照仅首次写入且变更前落盘，支持崩溃完整恢复；修复 6 类 sing-box 1.14 启动失败的节点解析格式、重复节点 ID 与 IP 网址规则识别；修复 Anthropic 与 Gemini 思考模式多轮工具调用及高危操作确认守卫；大订阅迁至后台线程解析；macOS 安装包经 Apple 公证。"
+    },
     {
       "version": "2.1.1",
       "date": "2026-12-18",
