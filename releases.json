@@ -1,13 +1,18 @@
 {
-  "version": "2.0.8",
+  "version": "2.1.0",
   "repo": "shawcode1994/otter-link",
   "releasesPage": "https://github.com/shawcode1994/otter-link/releases",
   "downloads": {
-    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.8/OtterLink-macos-arm64.dmg",
-    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.8/OtterLink-macos-arm64.zip",
-    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.0.8/OtterLink-android-arm64.apk"
+    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.0/OtterLink-macos-arm64.dmg",
+    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.0/OtterLink-macos-arm64.zip",
+    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.0/OtterLink-android-arm64.apk"
   },
   "changelog": [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-18",
+      "zh": "全应用质感与高级动效重构及核心安全性能升级：重塑桌面与移动端全页面、弹窗及设置中心（景深模糊弹簧弹窗、弹簧滑移分段控件、登机牌风格节点卡与 IATA 三字码、订阅资产总览、微缩桌面主题预览、移动端实时连接管理与全端零裁切圆角材质）；剥离 1Hz 遥测至独立零 GC 状态切片并清零离屏动画空转与输入重绘；加固 macOS TUN 提权校验、OpenVPN 指令消毒、原子配置持久化与 TLS 深度保真，macOS 安装包经 Apple 公证。"
+    },
     {
       "version": "2.0.8",
       "date": "2026-12-13",
