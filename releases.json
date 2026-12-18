@@ -1,13 +1,18 @@
 {
-  "version": "2.1.0",
+  "version": "2.1.1",
   "repo": "shawcode1994/otter-link",
   "releasesPage": "https://github.com/shawcode1994/otter-link/releases",
   "downloads": {
-    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.0/OtterLink-macos-arm64.dmg",
-    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.0/OtterLink-macos-arm64.zip",
-    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.0/OtterLink-android-arm64.apk"
+    "macos": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.1/OtterLink-macos-arm64.dmg",
+    "macos_zip": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.1/OtterLink-macos-arm64.zip",
+    "android": "https://github.com/shawcode1994/otter-link/releases/download/v2.1.1/OtterLink-android-arm64.apk"
   },
   "changelog": [
+    {
+      "version": "2.1.1",
+      "date": "2026-12-18",
+      "zh": "热修复与交互优化：修复 2.1.0 节点切换被伪节点校验误拦截导致无法切节点的问题；彻底消除浅色模式下侧边栏、按钮与列表行悬停过渡出现的黑灰阴影残影；侧边栏顶部小獭改为全页面常驻，实时展示当前连接状态与心情；macOS 安装包经 Apple 公证。"
+    },
     {
       "version": "2.1.0",
       "date": "2026-12-18",
