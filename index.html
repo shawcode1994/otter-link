@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>水獭连接 OtterLink · macOS / iOS / Android</title>
+  <meta name="description" content="水獭连接（OtterLink）：内置 sing-box 内核的个人网络代理与安全隧道控制台。" />
+  <meta name="theme-color" content="#F5F4F8" />
+  <meta property="og:title" content="水獭连接 OtterLink · 一键连通，网络交给我看着" />
+  <meta property="og:description" content="内置 sing-box 内核开箱即用，实时加密隧道、智能分流与小獭 AI 诊断。" />
+  <meta property="og:image" content="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/og.jpg?v=58" />
+  <meta property="og:url" content="https://shawcode1994.github.io/otter-link/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="https://otter.oss-cn-beijing.aliyuncs.com/library/apps/otter-link/icon.png?v=58" />
+  <script>
+    try {
+      const t = localStorage.getItem("otter-site-theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+    } catch (_) {}
+  </script>
+  <style>
+    @font-face {
+      font-family: "Otter Sans";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("https://otter.oss-cn-beijing.aliyuncs.com/library/common/fonts/nssc-400.woff2?v=58") format("woff2");
+    }
+    @font-face {
+      font-family: "Otter Sans";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("https://otter.oss-cn-beijing.aliyuncs.com/library/common/fonts/nssc-500.woff2?v=58") format("woff2");
+    }
+    @font-face {
+      font-family: "Otter Sans";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("https://otter.oss-cn-beijing.aliyuncs.com/library/common/fonts/nssc-700.woff2?v=58") format("woff2");
+    }
+
+    :root {
+      color-scheme: light;
+      --bg: #f5f4f8;
+      --surface: #ffffff;
+      --surface-2: #eceaf2;
+      --nav-bg: rgba(245, 244, 248, 0.82);
+      --ink: #1a1726;
+      --body: #4a4560;
+      --mute: #6a6580;
+      --line: rgba(23, 21, 31, 0.12);
+      --line-hi: rgba(23, 21, 31, 0.18);
+      --shadow-card: 0 1px 2px rgba(60, 50, 96, 0.05), 0 12px 32px -14px rgba(60, 50, 96, 0.12);
+      --shadow-stage: 0 2px 8px rgba(60, 50, 96, 0.06), 0 28px 60px -24px rgba(60, 50, 96, 0.18);
+      --shadow-pill: 0 1px 3px rgba(60, 50, 96, 0.10), 0 4px 10px -6px rgba(60, 50, 96, 0.22);
+
+      --mint: #047857;
+      --mint-solid: #047857;
+      --on-mint: #ffffff;
+      --mint-soft: rgba(4, 120, 87, 0.1);
+      --mint-glow: rgba(16, 185, 129, 0.15);
+      --cool: #1d4ed8;
+      --cool-soft: rgba(29, 78, 216, 0.1);
+      --coral: #b91c1c;
+      --coral-soft: rgba(185, 28, 28, 0.1);
+
+      --r-sm: 10px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-xl: 24px;
+      --r-pill: 999px;
+      --wrap: 1120px;
+      --nav-h: 56px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-draw: cubic-bezier(0.2, 0, 0, 1);
+      --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+      --ease-pop: cubic-bezier(0.3, 1.5, 0.5, 1);
+      --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+      --ease-breath: cubic-bezier(0.42, 0, 0.58, 1);
+      --dur-press: 120ms;
+      --dur-tiny: 260ms;
+      --dur-snap: 420ms;
+      --dur-move: 620ms;
+      --dur-wash: 900ms;
+      --dur-enter: 1100ms;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Otter Sans", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0a14;
+      --surface: #13111e;
+      --surface-2: #1b1829;
+      --nav-bg: rgba(11, 10, 20, 0.82);
+      --ink: #f4f2fa;
+      --body: #a09bb4;
+      --mute: #88839c;
+      --line: rgba(255, 255, 255, 0.07);
+      --line-hi: rgba(255, 255, 255, 0.14);
+      --shadow-card: inset 0 0.5px 0 rgba(255, 255, 255, 0.08), 0 14px 36px -14px rgba(0, 0, 0, 0.56);
+      --shadow-stage: inset 0 0.5px 0 rgba(255, 255, 255, 0.1), 0 30px 68px -20px rgba(0, 0, 0, 0.72);
+      --shadow-pill: inset 0 0.5px 0 rgba(255, 255, 255, 0.12), 0 2px 10px rgba(0, 0, 0, 0.36);
+
+      --mint: #2fd39a;
+      --mint-solid: #2fd39a;
+      --on-mint: #042117;
+      --mint-soft: rgba(47, 211, 154, 0.14);
+      --mint-glow: rgba(47, 211, 154, 0.16);
+      --cool: #7bb4ff;
+      --cool-soft: rgba(96, 165, 250, 0.15);
+      --coral: #fca5a5;
+      --coral-soft: rgba(248, 113, 113, 0.15);
+    }
+
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 2; }
+    html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; background: var(--bg); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font: 400 15.5px/1.65 var(--sans);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      caret-color: var(--mint);
+    }
+    ::selection { background: var(--mint-soft); color: var(--ink); }
+    img, svg { display: block; max-width: 100%; }
+    img { height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 8px; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    h1, h2, h3 { color: var(--ink); text-wrap: balance; }
+    .nw { white-space: nowrap; }
+    .wrap { width: min(var(--wrap), calc(100% - 40px)); margin-inline: auto; }
+
+    /* Unified 56px frosted topbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--nav-h);
+      background: var(--nav-bg);
+      backdrop-filter: saturate(1.45) blur(16px);
+      -webkit-backdrop-filter: saturate(1.45) blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+    .brand img { width: 24px; height: 24px; border-radius: 22.5%; object-fit: cover; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { padding: 6px 11px; border-radius: var(--r-pill); font-size: 13.5px; font-weight: 500; color: var(--mute); white-space: nowrap; transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out); }
+    @media (hover: hover) { .nav-links a:hover { color: var(--ink); background: var(--surface-2); } }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      position: relative; width: 34px; height: 34px; border-radius: var(--r-pill);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--body); background: var(--surface); border: 1px solid var(--line);
+      transition: transform 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+    .icon-btn:not(:disabled):active { transform: scale(0.96); }
+    @media (hover: hover) { .icon-btn:hover { color: var(--ink); border-color: var(--line-hi); } }
+    .icon-btn svg { position: absolute; width: 16px; height: 16px; transition: opacity 260ms var(--ease-snap), transform 260ms var(--ease-snap), filter 260ms var(--ease-snap); }
+    .icon-sun { opacity: 1; transform: scale(1); filter: blur(0); }
+    .icon-moon { opacity: 0; transform: scale(0.25); filter: blur(4px); }
+    [data-theme="dark"] .icon-sun { opacity: 0; transform: scale(0.25); filter: blur(4px); }
+    [data-theme="dark"] .icon-moon { opacity: 1; transform: scale(1); filter: blur(0); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 42px; padding: 0 20px; border-radius: var(--r-pill);
+      font-size: 14px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+      color: var(--ink); background: var(--surface); border: 1px solid var(--line-hi);
+      transition: transform 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), opacity 150ms var(--ease-out);
+    }
+    .btn:not(:disabled):not([aria-disabled="true"]):active { transform: scale(0.96); }
+    @media (hover: hover) { .btn:hover { background: var(--surface-2); } }
+    .btn-primary { background: var(--mint-solid); color: var(--on-mint); border-color: transparent; }
+    @media (hover: hover) { .btn-primary:hover { background: var(--mint-solid); opacity: 0.91; } }
+    .btn-sm { min-height: 34px; padding: 0 14px; font-size: 13px; }
+    .btn[aria-disabled="true"] { color: var(--mute); border-color: var(--line); cursor: default; }
+
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .hero-in { animation: heroEnter 320ms var(--ease-out) both; }
+    .hero-d1 { animation-delay: 90ms; }
+    .hero-d2 { animation-delay: 180ms; }
+    .hero-d3 { animation-delay: 270ms; }
+
+    /* Hero */
+    .hero {
+      padding: clamp(48px, 6vw, 76px) 0 clamp(44px, 5vw, 68px);
+      text-align: center;
+      background: radial-gradient(ellipse 64% 50% at 50% 0%, var(--mint-glow), transparent 68%);
+    }
+    .hero h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.12; letter-spacing: -0.028em; font-weight: 700; max-width: 16em; margin-inline: auto; }
+    .hero .lead { max-width: 34em; margin: 16px auto 0; font-size: clamp(15.5px, 1.45vw, 17px); color: var(--mute); text-wrap: balance; }
+    .hero-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+
+    .stage-3d { perspective: 1400px; margin: 34px auto 0; max-width: 980px; }
+    .stage-tilt {
+      --rx: 0deg; --ry: 0deg;
+      position: relative;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-stage);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 220ms var(--ease-out);
+    }
+    .stage-tilt img { width: 100%; height: auto; }
+    .otter-host {
+      display: flex; align-items: center; gap: 14px; width: 100%;
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      text-align: left;
+      transition: background-color 150ms var(--ease-out);
+    }
+    @media (hover: hover) { .otter-host:hover { background: var(--surface-2); } }
+    .otter-host:not(:disabled):active { transform: scale(0.992); }
+    .otter-host img { width: 52px; height: 52px; flex-shrink: 0; object-fit: contain; }
+    .otter-host-text { min-width: 0; flex: 1; }
+    .otter-host-text strong { display: block; font-size: 14px; color: var(--ink); font-weight: 700; }
+    .otter-host-text span { display: block; font-size: 13px; color: var(--mute); }
+    .otter-poke {
+      font-size: 12.5px; font-weight: 600; color: var(--mint);
+      padding: 5px 12px; border-radius: var(--r-pill); background: var(--mint-soft); flex-shrink: 0;
+    }
+
+    /* Sections */
+    .sec { padding: clamp(60px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
+    .sec-head { text-align: center; max-width: 34em; margin: 0 auto 36px; }
+    .sec-head h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.16; letter-spacing: -0.025em; }
+    .sec-head p { margin-top: 10px; font-size: 15.5px; color: var(--mute); }
+
+    /* Storyboard (4 views + pinned showcase) */
+    .story { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 28px; align-items: start; }
+    .steps { display: grid; gap: 10px; }
+    .step {
+      padding: 18px 20px; border-radius: var(--r-lg);
+      background: var(--surface); border: 1px solid var(--line);
+      cursor: pointer; text-align: left;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+    .step:not(:disabled):active { transform: scale(0.985); }
+    .step.on { border-color: var(--mint); background: var(--surface); box-shadow: var(--shadow-card); }
+    .step h3 { font-size: 16.5px; font-weight: 700; color: var(--ink); }
+    .step p { margin-top: 5px; font-size: 13.5px; color: var(--mute); line-height: 1.5; }
+
+    .pin-stage { position: sticky; top: 80px; border-radius: var(--r-xl); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-stage); }
+    .pin-stage img.shot { width: 100%; height: auto; }
+    .pin-foot { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+    .pin-foot img { width: 34px; height: 34px; object-fit: contain; }
+    .pin-foot span { font-size: 13px; font-weight: 600; color: var(--ink); }
+
+    /* Day / Night compare slider (labels cleanly below frame) */
+    .cmp-wrap { max-width: 960px; margin: 44px auto 0; }
+    .cmp {
+      position: relative; border-radius: var(--r-xl); overflow: hidden;
+      box-shadow: var(--shadow-stage); user-select: none; touch-action: pan-y; cursor: ew-resize;
+      aspect-ratio: 2480 / 1600; background: var(--surface);
+    }
+    .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .cmp-top { position: absolute; inset: 0; }
+    .cmp-bar { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255, 255, 255, 0.92); transform: translateX(-50%); pointer-events: none; box-shadow: 0 0 12px rgba(0, 0, 0, 0.3); }
+    .cmp-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 40px; height: 40px; border-radius: 50%; background: #ffffff; color: #111827;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28); display: grid; place-items: center;
+    }
+    .cmp-knob svg { width: 18px; height: 18px; }
+    .cmp-caption { display: flex; justify-content: space-between; margin-top: 12px; padding-inline: 4px; font-size: 13px; font-weight: 500; color: var(--mute); }
+
+    /* Interactive routing playground (single-surface card, hairline dividers — zero nested cards) */
+    .pg-box { padding: clamp(20px, 3vw, 30px); border-radius: var(--r-xl); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+    .pg-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .pg-modes, .pg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pg-btn {
+      min-height: 34px; padding: 0 14px; border-radius: var(--r-pill);
+      border: 1px solid var(--line); background: var(--bg);
+      font-size: 13px; font-weight: 600; color: var(--mute);
+      transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+    }
+    .pg-btn:not(:disabled):active { transform: scale(0.96); }
+    .pg-btn.on { background: var(--mint-soft); border-color: var(--mint); color: var(--mint); }
+    .pg-input {
+      width: 100%; margin-top: 16px; min-height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--line-hi); background: var(--bg); color: var(--ink);
+      font-family: var(--mono); font-size: 14px;
+    }
+    .pg-trace {
+      margin-top: 20px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
+    }
+    .pg-node { font: 600 13px/1.3 var(--mono); color: var(--ink); padding: 8px 14px; border-radius: var(--r-sm); background: var(--surface-2); }
+    .pg-wire { height: 28px; width: 100%; }
+    .pg-result { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; font-size: 14px; }
+    .pg-result img { width: 44px; height: 44px; object-fit: contain; }
+    .pg-pill { padding: 5px 12px; border-radius: var(--r-pill); font: 700 12px/1 var(--mono); }
+    .pg-pill.is-proxy { background: var(--mint-soft); color: var(--mint); }
+    .pg-pill.is-direct { background: var(--cool-soft); color: var(--cool); }
+    .pg-pill.is-block { background: var(--coral-soft); color: var(--coral); }
+
+    /* Download & Changelog */
+    .split-dl { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 28px; align-items: start; }
+    .ios-card { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0; }
+    .ios-phone { width: min(244px, 72%); padding: 8px; border-radius: 34px; background: #141418; box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+    .ios-phone img { width: 100%; border-radius: 26px; display: block; }
+    .ios-card span { font-size: 13px; color: var(--mute); font-weight: 500; }
+
+    .dl-stack { display: grid; gap: 14px; }
+    .dl-card { padding: 24px 26px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
+    .dl-card.primary { border-color: var(--mint); }
+    .dl-card h3 { font-size: 19px; color: var(--ink); }
+    .dl-card p { margin-top: 6px; font-size: 14px; color: var(--mute); }
+    .dl-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    #changelog { list-style: none; margin: 44px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    #changelog li {
+      display: grid; grid-template-columns: 84px 72px minmax(0, 1fr); gap: 16px; align-items: baseline;
+      padding: 16px 0; border-bottom: 1px solid var(--line);
+    }
+    #changelog b { font: 700 13.5px/1.4 var(--mono); color: var(--mint); }
+    #changelog time { font: 400 13px/1.4 var(--mono); color: var(--mute); }
+    #changelog span { font-size: 14.5px; line-height: 1.6; color: var(--body); }
+
+    footer { padding: 28px 0 38px; border-top: 1px solid var(--line); }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 13px; color: var(--mute); }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    @media (hover: hover) { .foot a:hover { color: var(--ink); } }
+
+    @media (max-width: 900px) {
+      .wrap { width: calc(100% - 32px); }
+      .story, .split-dl { grid-template-columns: 1fr; }
+      .pin-stage { position: static; }
+      .pg-trace { grid-template-columns: 1fr; text-align: center; }
+      .nav-hide-sm { display: none; }
+      #changelog li { grid-template-columns: auto 1fr; gap: 6px 12px; }
+      #changelog span { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .nav-in { gap: 8px; }
+      .nav-links { gap: 0; }
+      .nav-links a { padding: 6px 7px; font-size: 12px; }
+      .icon-btn { width: 32px; height: 32px; }
+      .otter-host { padding: 10px 12px; gap: 10px; }
+      .otter-host img { width: 44px; height: 44px; }
+      .otter-poke { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-in, .otter-idle-breath { animation: none !important; }
+      .stage-tilt, .btn, .icon-btn, .icon-btn svg, .step, .pg-btn, .spring-card, .promo-ctrl {
+        transition-property: opacity;
+        transition-duration: 180ms;
+        transform: none !important;
+        filter: none !important;
+      }
+      .stagger-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    @keyframes otterIdleBreath {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.018); }
+    }
+    .otter-idle-breath { animation: otterIdleBreath 3.8s var(--ease-breath) infinite; }
+
+    .spring-card { transition: transform 320ms var(--ease-spring), border-color 200ms var(--ease-out), box-shadow 260ms var(--ease-out); }
+    @media (hover: hover) { .spring-card:hover { transform: translateY(-3px); border-color: var(--line-hi); } }
+    .spring-card:not(:disabled):active { transform: scale(0.97); }
+
+    .stagger-item { opacity: 0; transform: translateY(10px); transition: opacity 380ms var(--ease-out), transform 420ms var(--ease-out); transition-delay: calc(var(--i, 0) * 42ms); }
+    .stagger-item.is-visible { opacity: 1; transform: translateY(0); }
+
+    .promo-shell {
+      position: relative; max-width: 960px; margin-inline: auto; border-radius: var(--r-xl);
+      overflow: hidden; background: #0b0a14; border: 1px solid var(--line-hi);
+      box-shadow: var(--shadow-stage); aspect-ratio: 16 / 9;
+    }
+    .promo-shell video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0b0a14; }
+    .promo-controls { position: absolute; right: 16px; bottom: 16px; z-index: 4; display: inline-flex; align-items: center; gap: 8px; }
+    .promo-ctrl {
+      width: 38px; height: 38px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      color: #f4f2fa; background: rgba(11, 10, 20, 0.72); border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      transition: transform 150ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+    }
+    .promo-ctrl:not(:disabled):active { transform: scale(0.96); }
+    @media (hover: hover) { .promo-ctrl:hover { background: rgba(11, 10, 20, 0.9); border-color: rgba(255, 255, 255, 0.42); } }
+    .promo-ctrl svg { width: 17px; height: 17px; }
+    .promo-ctrl[aria-pressed="true"] .ico-on, .promo-ctrl[aria-pressed="false"] .ico-off { display: none; }
+    .promo-ctrl[aria-pressed="true"] .ico-off, .promo-ctrl[aria-pressed="false"] .ico-on { display: block; }
+    .promo-caption { max-width: 960px; margin: 12px auto 0; text-align: center; font-size: 13px; color: var(--mute); }
+    .cmp-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; z-index: 5; cursor: ew-resize; margin: 0; }
+    .cmp-range:focus-visible + .cmp-bar .cmp-knob { outline: 2px solid var(--mint); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top">
+        <img data-brand="otter-link/icon.png" src="https://otter.oss-cn-beijing.aliyuncs.com/library/apps/otter-link/icon.png?v=58" alt="" width="24" height="24" />
+        <span>水獭连接</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#states">控制台</a>
+        <a href="#playground">分流演练</a>
+        <a href="#download">下载</a>
+        <a class="nav-hide-sm" href="https://github.com/shawcode1994/otter-link/releases" target="_blank" rel="noopener">Releases</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换到深色外观">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-hide-sm" href="#download">下载 v5.2.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="hero-in">一键连通，<span class="nw">网络交给我看着。</span></h1>
+        <p class="lead hero-in hero-d1">内置 sing-box 内核，支持 macOS Apple Silicon、iOS 与 Android。实时加密隧道、并发测速与小獭 AI 诊断同屏完成。</p>
+        <div class="hero-acts hero-in hero-d2">
+          <a class="btn btn-primary" data-dl="macos" href="https://otter.oss-cn-beijing.aliyuncs.com/library/release/otter-link/v5.2.0/OtterLink-macos-arm64.dmg">macOS 电脑版 (.dmg)</a>
+          <a class="btn" data-dl="macos_zip" href="https://otter.oss-cn-beijing.aliyuncs.com/library/release/otter-link/v5.2.0/OtterLink-macos-arm64.zip">macOS 电脑便携包 (.zip)</a>
+          <a class="btn" data-dl="android" href="https://otter.oss-cn-beijing.aliyuncs.com/library/release/otter-link/v5.2.0/OtterLink-android.zip">Android 手机版 (.zip)</a>
+        </div>
+
+        <div class="stage-3d hero-in hero-d3">
+          <div class="stage-tilt" id="hero-tilt">
+            <img
+              data-src-light="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/shots/day-stage.webp?v=58"
+              data-src-dark="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/shots/night-stage.webp?v=58"
+              src="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/shots/day-stage.webp?v=58"
+              alt="水獭连接 macOS 主舞台截图" width="2480" height="1600" />
+            <button type="button" class="otter-host" id="otter-host" aria-label="点一下小獭切换表情">
+              <img class="otter-idle-breath" id="host-face" data-expr-key="cheer" src="https://otter.oss-cn-beijing.aliyuncs.com/library/common/expr/anim/cheer.webp?v=58" alt="小獭" width="52" height="52" />
+              <div class="otter-host-text">
+                <strong id="host-title">通道在线 · 东京 01 · 28ms</strong>
+                <span id="host-say">通道稳着呢，我在控制台里帮你盯着流量与延迟。</span>
+              </div>
+              <span class="otter-poke">戳一下</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="film" aria-labelledby="film-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="film-title">一眼看懂水獭连接</h2>
+          <p>内置 sing-box 内核、实时加密隧道、并发测速与小獭 AI 诊断一屏串联。</p>
+        </div>
+        <div class="promo-shell spring-card" data-promo>
+          <video muted playsinline loop preload="metadata"
+            controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"
+            poster="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/poster.jpg?v=58"
+            src="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/promo.mp4?v=58"
+            aria-label="水獭连接宣传片"></video>
+          <div class="promo-controls">
+            <button type="button" class="promo-ctrl" data-promo-play aria-pressed="false" aria-label="播放宣传片">
+              <svg class="ico-on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="ico-off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <button type="button" class="promo-ctrl" data-promo-mute aria-pressed="false" aria-label="开启声音">
+              <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+              <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+            <button type="button" class="promo-ctrl" data-promo-fs aria-label="全屏播放">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="promo-caption">进入视野自动静音播放，减少动态效果设置下保留静态海报。</p>
+      </div>
+    </section>
+
+    <section class="sec" id="states" aria-labelledby="states-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="states-title">四个工作台，日夜通透</h2>
+          <p>点击任意模块切换视图，拖动下方滑块对比浅色与深色外观。</p>
+        </div>
+
+        <div class="story">
+          <div class="steps" data-stagger-group>
+            <button type="button" class="step spring-card stagger-item on" style="--i:0" data-step="stage">
+              <h3>流光连接主舞台</h3>
+              <p>实时上下行速率曲线、伴生小獭与三模式路由切换。</p>
+            </button>
+            <button type="button" class="step spring-card stagger-item" style="--i:1" data-step="nodes">
+              <h3>271 国旗识别与并发测速</h3>
+              <p>自动匹配国家与地区旗帜，支持 URL-Test 自动选优。</p>
+            </button>
+            <button type="button" class="step spring-card stagger-item" style="--i:2" data-step="rules">
+              <h3>三层分流拓扑</h3>
+              <p>清晰区分自定义规则、国内直连与海外代理链路。</p>
+            </button>
+            <button type="button" class="step spring-card stagger-item" style="--i:3" data-step="ai">
+              <h3>小獭 AI 实查实改</h3>
+              <p>对话排查慢节点与分流异常，写入配置前先出确认卡。</p>
+            </button>
+          </div>
+
+          <div class="pin-stage">
+            <img class="shot" id="pin-img" src="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/shots/night-stage.webp?v=58" alt="水獭连接功能分镜" width="2480" height="1600" />
+            <div class="pin-foot">
+              <img class="otter-idle-breath" id="pin-face" data-expr-key="cheer" src="https://otter.oss-cn-beijing.aliyuncs.com/library/common/expr/anim/cheer.webp?v=58" alt="小獭" width="34" height="34" />
+              <span id="pin-cap">主舞台 · 28ms 东京 01 稳定在线</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmp-wrap">
+          <div class="cmp" id="theme-cmp">
+            <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/shots/day-stage.webp?v=58" alt="水獭连接日间主题" width="2480" height="1600" />
+            <div class="cmp-top" id="cmp-top">
+              <img src="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/shots/night-stage.webp?v=58" alt="水獭连接夜间主题" width="2480" height="1600" />
+            </div>
+            <input class="cmp-range" id="cmp-range" type="range" min="6" max="94" value="50" aria-label="拖动对比夜间深色与日间浅色主题" />
+            <div class="cmp-bar" id="cmp-bar" aria-hidden="true">
+              <div class="cmp-knob">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="cmp-caption" aria-hidden="true">
+            <span>夜间深色</span>
+            <span>日间浅色</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="playground" aria-labelledby="pg-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="pg-title">三层分流演练台</h2>
+          <p>切换模式或输入域名，预览本地规则命中结果。</p>
+        </div>
+
+        <div class="pg-box">
+          <div class="pg-top">
+            <div class="pg-modes" role="group" aria-label="切换路由模式">
+              <button type="button" class="pg-btn on" data-pg-mode="rule">智能分流</button>
+              <button type="button" class="pg-btn" data-pg-mode="global">全局代理</button>
+              <button type="button" class="pg-btn" data-pg-mode="direct">全部直连</button>
+            </div>
+            <div class="pg-chips" role="group" aria-label="预设域名">
+              <button type="button" class="pg-btn on" data-pg-domain="openai.com">openai.com</button>
+              <button type="button" class="pg-btn" data-pg-domain="oa.corp.com">oa.corp.com</button>
+              <button type="button" class="pg-btn" data-pg-domain="bilibili.com">bilibili.com</button>
+              <button type="button" class="pg-btn" data-pg-domain="ads.tracker.net">ads.tracker.net</button>
+            </div>
+          </div>
+
+          <input class="pg-input" id="pg-input" type="text" value="openai.com" aria-label="输入测试域名" placeholder="输入域名测试分流..." />
+
+          <div class="pg-trace">
+            <div class="pg-node">本机入口 :7897</div>
+            <svg class="pg-wire" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
+              <path id="pg-line" d="M 4 14 Q 160 2 316 14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 6" />
+            </svg>
+            <div class="pg-node" id="pg-target">东京 01 · IPLC (28ms)</div>
+          </div>
+
+          <div class="pg-result">
+            <img id="pg-face" data-expr-key="cheer" src="https://otter.oss-cn-beijing.aliyuncs.com/library/common/expr/anim/cheer.webp?v=58" alt="小獭" width="44" height="44" />
+            <span class="pg-pill is-proxy" id="pg-badge">PROXY · 走代理</span>
+            <span id="pg-reason">openai.com → 命中智能分流海外代理规则，走东京 01（28ms）。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="download-title">获取水獭连接 <span class="v">v5.2.0</span></h2>
+          <p>配置与日志保存在你的设备上，macOS 安装包经 Apple 公证。</p>
+        </div>
+
+        <div class="split-dl">
+          <div class="ios-card">
+            <figure class="ios-phone">
+              <img data-media="shots/ios-stage.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/media/otter-link/shots/ios-stage.webp?v=58" alt="水獭连接 iOS 界面" />
+            </figure>
+            <span>iOS · PacketTunnel 双栈隧道</span>
+          </div>
+          <div class="dl-stack" data-stagger-group>
+            <div class="dl-card spring-card stagger-item primary" style="--i:0">
+              <h3>电脑端 · macOS（Apple Silicon）</h3>
+              <p>仅适用于 Apple Silicon 芯片 Mac。内置 sing-box 内核，经 Developer ID 签名与 Apple 公证，配置与日志留在本机。</p>
+              <div class="dl-acts">
+                <a class="btn btn-primary" data-dl="macos" href="https://otter.oss-cn-beijing.aliyuncs.com/library/release/otter-link/v5.2.0/OtterLink-macos-arm64.dmg">下载 macOS 安装包 (.dmg)</a>
+                <a class="btn" data-dl="macos_zip" href="https://otter.oss-cn-beijing.aliyuncs.com/library/release/otter-link/v5.2.0/OtterLink-macos-arm64.zip">下载 macOS 便携包 (.zip)</a>
+              </div>
+            </div>
+            <div class="dl-card spring-card stagger-item" style="--i:1">
+              <h3>手机端 · Android（arm64-v8a）</h3>
+              <p>仅适用于 Android 手机。原生 VpnService 双栈隧道、下拉快捷开关磁贴、中英双语切换与本地日志。下载 ZIP 解压后安装内含的 APK（v5.2.0）。</p>
+              <div class="dl-acts">
+                <a class="btn btn-primary" data-dl="android" href="https://otter.oss-cn-beijing.aliyuncs.com/library/release/otter-link/v5.2.0/OtterLink-android.zip">下载 Android 安装包 (.zip，含 APK)</a>
+              </div>
+            </div>
+            <div class="dl-card spring-card stagger-item" style="--i:2">
+              <h3>手机端 · iOS</h3>
+              <p>独立 PacketTunnel 网络扩展、液态玻璃悬浮底导与中英双语桌面小组件。</p>
+              <div class="dl-acts">
+                <span class="btn" aria-disabled="true">App Store 即将上架</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ol id="changelog"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top">
+        <img data-brand="otter-link/icon.png" src="https://otter.oss-cn-beijing.aliyuncs.com/library/apps/otter-link/icon.png?v=58" alt="水獭连接" width="22" height="22" />
+        <span>水獭连接</span>
+      </a>
+      <span>© 2026 OtterLink · Asher_Shao</span>
+      <nav aria-label="页脚导航">
+        <a href="#states">控制台</a>
+        <a href="#download">下载</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">用户协议</a>
+        <a href="https://github.com/shawcode1994/otter-link/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="site.js" defer></script>
+</body>
+</html>

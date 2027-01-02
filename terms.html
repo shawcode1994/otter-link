@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>用户协议 · 水獭连接 OtterLink</title>
+  <meta name="theme-color" content="#F5F5F7" />
+  <link rel="icon" type="image/png" href="https://otter.oss-cn-beijing.aliyuncs.com/library/apps/otter-link/icon.png?v=58" />
+  <script>
+    try {
+      const t = localStorage.getItem("otter-site-theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+    } catch (_) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --line: rgba(15, 23, 42, .085);
+      --ink: #111827;
+      --body: #374151;
+      --mute: #596270;
+      --mint: #047857;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0b11;
+      --surface: #14141d;
+      --line: rgba(255, 255, 255, .09);
+      --ink: #f5f5fa;
+      --body: #c0c0d4;
+      --mute: #9696b0;
+      --mint: #2fd39a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font: 400 15.5px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(820px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 72px; }
+    .back { display: inline-flex; align-items: center; gap: 6px; color: var(--mint); text-decoration: none; font-size: 14px; font-weight: 600; }
+    h1 { margin: 20px 0 8px; color: var(--ink); font-size: clamp(28px, 4vw, 36px); line-height: 1.2; letter-spacing: -0.02em; }
+    .meta { color: var(--mute); font-size: 13.5px; margin-bottom: 32px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 { margin: 0 0 10px; color: var(--ink); font-size: 17px; }
+    p, li { margin: 8px 0 0; font-size: 14.5px; }
+    a { color: var(--mint); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="./">← 返回水獭连接官网</a>
+    <h1>用户协议</h1>
+    <p class="meta">适用产品：水獭连接 OtterLink（macOS / iOS / Android） · 更新日期：2026-12-29</p>
+
+    <section>
+      <h2>1. 软件定位</h2>
+      <p>水獭连接 OtterLink 是一款纯客户端网络调试、自定义隧道管理与规则分流工具。本应用本身不内置、不提供、也不销售任何网络节点、服务器或订阅服务。</p>
+    </section>
+
+    <section>
+      <h2>2. 合法合规使用</h2>
+      <p>你应确保在使用本应用时所导入和连接的服务器配置、企业内网通道或科研网络资源均已获得合法授权，并严格遵守你所在国家及地区的适用法律法规。因不当配置或违规使用产生的责任由使用者自行承担。</p>
+    </section>
+
+    <section>
+      <h2>3. 第三方服务与自备密钥</h2>
+      <p>若你选择在应用内配置第三方 AI 接口密钥用于辅助排查网络规则，相关调用费用与服务条款均由对应模型服务商与你直接约定。</p>
+    </section>
+
+    <section>
+      <h2>4. 免责声明</h2>
+      <p>本软件按现状提供。因外部网络环境、系统权限限制或第三方服务器配置异常导致的连接中断或延迟波动，开发者不承担连带赔偿责任。</p>
+    </section>
+
+    <section>
+      <h2>5. 联系方式</h2>
+      <p>如需技术支持或协议咨询，请联系：<a href="mailto:11034191@qq.com">11034191@qq.com</a>。</p>
+    </section>
+  </main>
+</body>
+</html>

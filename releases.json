@@ -1,0 +1,97 @@
+{
+  "version": "5.2.0",
+  "repo": "shawcode1994/otter-link",
+  "releasesPage": "https://github.com/shawcode1994/otter-link/releases",
+  "downloads": {
+    "macos": "https://otter.oss-cn-beijing.aliyuncs.com/library/release/otter-link/v5.2.0/OtterLink-macos-arm64.dmg",
+    "macos_zip": "https://otter.oss-cn-beijing.aliyuncs.com/library/release/otter-link/v5.2.0/OtterLink-macos-arm64.zip",
+    "android": "https://otter.oss-cn-beijing.aliyuncs.com/library/release/otter-link/v5.2.0/OtterLink-android.zip"
+  },
+  "changelog": [
+    {
+      "version": "5.2.0",
+      "date": "2027-01-02",
+      "zh": "水獭连接 5.2.0 全面迁移与轻量化升级。全仓从 provider 彻底迁移至 flutter_riverpod 3.5（无兼容层），隔离 1Hz 日志与流量状态减少无谓重绘；移除 Mac App Store 沙盒双轨代码，精简为 macOS 直发、iOS 与 Android 三端架构；新增后台自适应 Clash API 轮询与着色器缓存；接入 otter_kit 5.2.0。macOS 安装包经 Apple 公证，Android 同步提供 arm64-v8a ZIP。"
+    },
+    {
+      "version": "5.1.0",
+      "date": "2027-01-01",
+      "zh": "水獭连接 5.1.0 升级。采用定稿 E 款翡翠同心信号弧图标、全新无翼 AAA 启动首帧与无缝启动视频，宣传片升级毛玻璃滑轨动效字幕并标明官方地址。新增实时活跃连接检索与一键断开、订阅流量与到期进度及刷新节点增减统计、桌面端网络诊断入口。修复设置检查更新因 GitHub API 限流失败的问题，改为直连 OSS family.json，依次回退官网 family.json 与静态 releases.json。接入 otter_kit 5.1.0 动效与径向换肤，拆分 7 个超千行文件至 900 行内并清零 42 处静默异常。macOS 提供经 Apple 公证的 DMG/ZIP 电脑安装包，Android 同步提供 5.1.0 ZIP 手机安装包（内含 arm64-v8a APK）OSS 直链。"
+    },
+    {
+      "version": "5.0.0",
+      "date": "2027-01-01",
+      "zh": "水獭家族 5.0.0 统一升级。换用四分区资源库与全出血方形图标，接入共享配色、动效令牌及 v5 启动缓存。macOS 安装包通过 OSS 分发并经 Apple 公证。"
+    },
+    {
+      "version": "2.3.0",
+      "date": "2027-01-01",
+      "zh": "水獭家族 v4 品牌与架构升级：全新 Option D+ 翡翠地球水獭图标、双端电影级启动首帧与无缝启动视频、88 枚零裁切扁平 v4 表情与全新引导图；8 个超标大文件拆分为 27 个内聚模块，移除旧 Windows 代码并剥离冗余开屏视频包体；macOS 安装包经 Apple 公证。"
+    },
+    {
+      "version": "2.1.2",
+      "date": "2026-12-19",
+      "zh": "核心稳定性、协议解析与 AI 引擎全面加固：热切节点立即断开旧长连接并校验生效，每次会话生成随机 Bearer 密钥保护本地控制接口；重连强制同步目标节点消除 cache.db 残留覆盖；端口占用仅临时回退并提示，不再改写已保存端口；系统代理与 TUN DNS 快照仅首次写入且变更前落盘，支持崩溃完整恢复；修复 6 类 sing-box 1.14 启动失败的节点解析格式、重复节点 ID 与 IP 网址规则识别；修复 Anthropic 与 Gemini 思考模式多轮工具调用及高危操作确认守卫；大订阅迁至后台线程解析；macOS 安装包经 Apple 公证。"
+    },
+    {
+      "version": "2.1.1",
+      "date": "2026-12-18",
+      "zh": "热修复与交互优化：修复 2.1.0 节点切换被伪节点校验误拦截导致无法切节点的问题；彻底消除浅色模式下侧边栏、按钮与列表行悬停过渡出现的黑灰阴影残影；侧边栏顶部小獭改为全页面常驻，实时展示当前连接状态与心情；macOS 安装包经 Apple 公证。"
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-12-18",
+      "zh": "全应用质感与高级动效重构及核心安全性能升级：重塑桌面与移动端全页面、弹窗及设置中心（景深模糊弹簧弹窗、弹簧滑移分段控件、登机牌风格节点卡与 IATA 三字码、订阅资产总览、微缩桌面主题预览、移动端实时连接管理与全端零裁切圆角材质）；剥离 1Hz 遥测至独立零 GC 状态切片并清零离屏动画空转与输入重绘；加固 macOS TUN 提权校验、OpenVPN 指令消毒、原子配置持久化与 TLS 深度保真，macOS 安装包经 Apple 公证。"
+    },
+    {
+      "version": "2.0.8",
+      "date": "2026-12-13",
+      "zh": "同步水獭家族 v2 统一素材目录与独立 otter-kit 2.0.0，升级国旗与公共厂商图标拉取链路，macOS 安装包经 Apple 公证。"
+    },
+    {
+      "version": "2.0.7",
+      "date": "2026-12-05",
+      "zh": "修复内核缓存覆盖选中节点导致流量走错节点；修复端口临时顺延与连点重连造成的断连；开启 TUN 自动关闭系统代理；TUN 下自定义代理域名不再触发 Fake-IP 报错；安装包经 Apple 公证。"
+    },
+    {
+      "version": "2.0.6",
+      "date": "2026-12-05",
+      "zh": "默认监听端口迁移至 7897，接通后自动检测并更新终端配置文件中过期的本机代理端口；修复 macOS TUN 模式 OAuth 授权失败与节点三列留空问题。"
+    },
+    {
+      "version": "2.0.5",
+      "date": "2026-12-04",
+      "zh": "重构 macOS 与移动端节点分组及订阅源卡片视觉层级；修复双端实时流量平滑与后台恢复；升级小獭 AI 模型卡片、测试连接与自动滚底；新增关于页面新版本检测与双官网入口；优化 Android 防黑屏启动图与常驻通知。"
+    },
+    {
+      "version": "2.0.4",
+      "date": "2026-12-04",
+      "zh": "修复 TUN 模式跨权限检测 root 进程存活误判「内核退出」的问题，并适配 sing-box 1.14 规则集字段消除弃用警告；日志全面精简降噪，支持分类分组、重复折叠与历史会话查看。"
+    },
+    {
+      "version": "2.0.3",
+      "date": "2026-12-03",
+      "zh": "修复 macOS 冷启动黑屏并接入原生启动图无缝过渡；精简桌面与移动端设置、分流与 AI 引导文案；同步全量 120 套新版透明去白边小獭表情静帧。"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-03",
+      "zh": "统一 macOS 与 iOS 包名为 com.otter.link，正式接入统一发布体系。"
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-03",
+      "zh": "macOS 与 iOS 视觉重塑：流光连接主舞台、iOS 液态玻璃浮岛底导与三模式分流栏；小獭 AI 接入 Genkit；iOS PacketTunnel 双栈加固；新增个性化启动图，版本改为动态读取，macOS 安装包瘦身。"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-30",
+      "zh": "内置 sing-box 内核开箱即用；修复规则双击黑屏与强退残留占用；修复 TUN 直连 DNS 回环、崩溃监控及 Cmd+Q 退出清理。"
+    },
+    {
+      "version": "1.0.6",
+      "date": "2026-11-28",
+      "zh": "修复 TUN 模式 IPv6 泄漏导致 OAuth 登录失败的问题，新增双栈 strict_route 防护与 AI 助手自动加宽窗口。"
+    }
+  ]
+}

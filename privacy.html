@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>隐私政策 · 水獭连接 OtterLink</title>
+  <meta name="theme-color" content="#F5F5F7" />
+  <link rel="icon" type="image/png" href="https://otter.oss-cn-beijing.aliyuncs.com/library/apps/otter-link/icon.png?v=58" />
+  <script>
+    try {
+      const t = localStorage.getItem("otter-site-theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.setAttribute("data-theme", "dark");
+    } catch (_) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --line: rgba(15, 23, 42, .085);
+      --ink: #111827;
+      --body: #374151;
+      --mute: #596270;
+      --mint: #047857;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b0b11;
+      --surface: #14141d;
+      --line: rgba(255, 255, 255, .09);
+      --ink: #f5f5fa;
+      --body: #c0c0d4;
+      --mute: #9696b0;
+      --mint: #2fd39a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font: 400 15.5px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(820px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 72px; }
+    .back { display: inline-flex; align-items: center; gap: 6px; color: var(--mint); text-decoration: none; font-size: 14px; font-weight: 600; }
+    h1 { margin: 20px 0 8px; color: var(--ink); font-size: clamp(28px, 4vw, 36px); line-height: 1.2; letter-spacing: -0.02em; }
+    .meta { color: var(--mute); font-size: 13.5px; margin-bottom: 32px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 { margin: 0 0 10px; color: var(--ink); font-size: 17px; }
+    p, li { margin: 8px 0 0; font-size: 14.5px; }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    a { color: var(--mint); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="./">← 返回水獭连接官网</a>
+    <h1>隐私政策</h1>
+    <p class="meta">适用产品：水獭连接 OtterLink（macOS / iOS / Android） · 更新日期：2026-12-29</p>
+
+    <section>
+      <h2>1. 本地优先原则</h2>
+      <p>水獭连接是一款纯客户端网络调试与自定义隧道管理工具。你导入的节点配置、分流规则、测速结果与连接日志均仅保存在你自己的设备上，我们不设用户账号系统，也不在服务端收集或上传你的配置与浏览记录。</p>
+    </section>
+
+    <section>
+      <h2>2. 不收集与不追踪</h2>
+      <ul>
+        <li>不收集姓名、手机号、邮箱等个人身份信息。</li>
+        <li>不接入第三方广告 SDK 或行为分析追踪 SDK（NSPrivacyTracking = false）。</li>
+        <li>iOS 端使用系统 UserDefaults 与 App Group，仅用于在主应用、PacketTunnel 扩展与桌面小组件之间同步本机连接状态。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. 可选自备 AI Key 能力</h2>
+      <p>若你在设置中主动填写第三方大模型 API Key 以使用 AI 诊断功能，该密钥仅加密或本地保存于当前设备，AI 请求将由你的设备直接发往你所选的模型服务商，不经过开发者的任何中转服务器。</p>
+    </section>
+
+    <section>
+      <h2>4. 网络权限与系统扩展</h2>
+      <p>应用仅在你主动点击启动连接时通过系统网络扩展（Apple NetworkExtension / Android VpnService）创建本地加密隧道与规则分流，所有流量均按你设定的本地规则处理，开发者无法查看或干预你的网络流量。</p>
+    </section>
+
+    <section>
+      <h2>5. 联系我们</h2>
+      <p>如对本隐私政策有任何疑问，请发送邮件至：<a href="mailto:11034191@qq.com">11034191@qq.com</a>。</p>
+    </section>
+  </main>
+</body>
+</html>
